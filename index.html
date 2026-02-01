@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>卡密购买系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>卡密购买系统</h1>
+            <div class="user-info">
+                <div class="points-info">
+                    <span>当前积分: <span id="user-points">0</span></span>
+                </div>
+                <div class="activation-section">
+                    <input type="text" id="activation-code" placeholder="输入激活码" maxlength="15">
+                    <button onclick="activateCode()">激活</button>
+                </div>
+            </div>
+        </header>
+        
+        <main>
+            <section class="product-section">
+                <h2>卡密产品</h2>
+                <div class="product-grid">
+                    <div class="product-card">
+                        <h3>普通卡密</h3>
+                        <p>有效期: 1天</p>
+                        <p>价格: 20积分</p>
+                        <button onclick="buyCard('normal')">立即购买</button>
+                    </div>
+                    <div class="product-card">
+                        <h3>VIP卡密</h3>
+                        <p>有效期: 30天</p>
+                        <p>价格: 100积分</p>
+                        <button onclick="buyCard('vip')">立即购买</button>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="history-section">
+                <h2>购买历史</h2>
+                <div id="history-list"></div>
+            </section>
+        </main>
+        
+        <footer>
+            <p>&copy; 2026 卡密购买系统</p>
+        </footer>
+    </div>
+    
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>购买成功</h3>
+            <p>您的卡密是: <span id="card-code"></span></p>
+            <button onclick="closeModal()">确定</button>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
